@@ -1,0 +1,37 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Georgia", serif;
+  
+  --color-brand: #1a1a1a;
+  --color-accent: #2d5a27;
+  --color-muted: #666666;
+  --color-surface: #ffffff;
+  --color-bg: #fcfcfc;
+  --color-border: #eeeeee;
+  
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  
+  --shadow-editorial: 0 4px 20px rgba(0, 0, 0, 0.04);
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-brand font-sans antialiased;
+  }
+  
+  h1, h2, h3, h4, .font-serif {
+    @apply font-serif;
+  }
+}
+
+.stat-card {
+  @apply bg-surface border border-border rounded-lg p-6 shadow-editorial transition-all;
+}
+
+.ml-panel {
+  @apply bg-[#f8f9f8] border border-[#e0e7e0] rounded-xl p-8 flex gap-8 items-start;
+}

@@ -1,0 +1,53 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile and settings",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Firebase Auth UID" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "onboardingCompleted": { "type": "boolean" },
+        "goals": {
+          "type": "object",
+          "properties": {
+            "sleepTarget": { "type": "number", "description": "Hours per night" },
+            "exerciseTarget": { "type": "number", "description": "Minutes per day" },
+            "caloriesTarget": { "type": "number" }
+          }
+        }
+      },
+      "required": ["uid", "email"]
+    },
+    "LifestyleLog": {
+      "title": "Lifestyle Log",
+      "description": "Daily entry for lifestyle metrics",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "date": { "type": "string", "format": "date", "description": "ISO date string YYYY-MM-DD" },
+        "sleepHours": { "type": "number" },
+        "exerciseMinutes": { "type": "number" },
+        "calories": { "type": "number" },
+        "stressLevel": { "type": "number", "description": "1 to 10" },
+        "mood": { "type": "string", "enum": ["great", "good", "neutral", "bad", "awful"] },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "date"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Private user profiles"
+    },
+    "logs/{logId}": {
+      "schema": "LifestyleLog",
+      "description": "Daily lifestyle metrics logs"
+    }
+  }
+}
